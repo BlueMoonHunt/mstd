@@ -102,9 +102,9 @@ internal W32_Entity* w32_entity_alloc(W32_EntityType type) {
     if (entity)
         sll_stack_pop_ht(w32_state.entity_stack_head, w32_state.entity_stack_tail);
     else
-        entity = arena_push_type(w32_state.arena, W32_Entity);
+        entity = arena_push_struct(w32_state.arena, W32_Entity);
 
-    mem_zero_type(entity);
+    mem_zero_struct(entity);
     LeaveCriticalSection(&w32_state.entity_mutex);
     entity->type = type;
     return entity;
@@ -700,7 +700,7 @@ internal Str8 file_read(Arena *arena, Handle handle, U64 size, U64 offset) {
             to_read     = (U32)clamp_top(remaining, U32_MAX);
             actual_read = 0;
 
-            mem_zero_type(&overlapped);
+            mem_zero_struct(&overlapped);
             overlapped.Offset       = (U32)(offset & U32_MAX);
             overlapped.OffsetHigh   = (U32)(offset >> 32);
 
@@ -738,7 +738,7 @@ internal void file_write(Handle handle, void *data, U64 size, U64 offset) {
         to_write = (U32)clamp_top(remaining, U32_MAX);
         actual_write = 0;
 
-        mem_zero_type(&overlapped);
+        mem_zero_struct(&overlapped);
         overlapped.Offset = (U32)(offset & U32_MAX);
         overlapped.OffsetHigh = (U32)(offset >> 32);
 
@@ -771,13 +771,13 @@ internal Handle file_watcher_create(Arena* arena, Str8 path, U32 watch_sub_direc
     dir = CreateFileW((LPCWSTR)path_16.data, access, share_mode, 0, OPEN_EXISTING, attributes, 0);
 
     if (dir != INVALID_HANDLE_VALUE) {
-        w32_watcher = arena_push_type(arena, W32_FileWatcher);
+        w32_watcher = arena_push_struct(arena, W32_FileWatcher);
 
         w32_watcher->dir_handle           = dir;
         w32_watcher->scan_sub_directories = watch_sub_directory;
         w32_watcher->iocp                 = CreateIoCompletionPort(dir, 0, 0, 1);
 
-        mem_zero_type(&w32_watcher->overlapped);
+        mem_zero_struct(&w32_watcher->overlapped);
         ReadDirectoryChangesW(dir, w32_watcher->notification_buffer, sizeof(w32_watcher->notification_buffer),
             watch_sub_directory, FILE_NOTIFY_CHANGE_LAST_WRITE | FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME,
             0, &w32_watcher->overlapped, 0);
@@ -856,7 +856,7 @@ internal void file_watcher_poll_events(Arena* arena, Handle watcher, FileEvents*
             }
         }
 
-        mem_zero_type(&w32_watcher->overlapped);
+        mem_zero_struct(&w32_watcher->overlapped);
         ReadDirectoryChangesW(w32_watcher->dir_handle, w32_watcher->notification_buffer, sizeof(w32_watcher->notification_buffer),
             w32_watcher->scan_sub_directories, FILE_NOTIFY_CHANGE_LAST_WRITE | FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME,
             0, &w32_watcher->overlapped, 0);
@@ -1037,13 +1037,13 @@ internal void cli_attach(U32 if_exists) {
 
 
 internal HANDLE w32_process_resolve_std_handle(Arena* arena, Str8 path, FileAccessFlag access_flags) {
-    SECURITY_ATTRIBUTES sa;
     Str16 path16;
     HANDLE handle;
     DWORD access;
     DWORD share;
     DWORD creation;
 
+    SECURITY_ATTRIBUTES sa;
     sa.nLength              = sizeof sa;
     sa.bInheritHandle       = 1;
     sa.lpSecurityDescriptor = 0;
@@ -1064,7 +1064,7 @@ internal HANDLE w32_process_open_nul(U32 is_write) {
     SECURITY_ATTRIBUTES sa;
     DWORD access;
 
-    mem_zero_type(&sa);
+    mem_zero_struct(&sa);
     sa.nLength              = sizeof(sa);
     sa.bInheritHandle       = TRUE;
     sa.lpSecurityDescriptor = 0;
@@ -1089,8 +1089,8 @@ internal U32 process_create_(ProcessCreateParams* params) {
     U8 redirect;
     U8 bind_handles;
 
-    mem_zero_type(&si);
-    mem_zero_type(&pi);
+    mem_zero_struct(&si);
+    mem_zero_struct(&pi);
 
     stdin_own       = 0;
     stdout_own      = 0;

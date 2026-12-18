@@ -116,7 +116,7 @@ internal void arena_temp_alloc(Arena *arena) {
     U64 cursor;
 
     cursor = arena->cursor;
-    node = arena_push_type(arena, ArenaTemp);
+    node = arena_push_struct(arena, ArenaTemp);
     node->cursor = cursor;
 
     sll_stack_push_ht(arena->temp_stack_head, arena->temp_stack_tail, node);

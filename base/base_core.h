@@ -16,12 +16,15 @@
 
 #define BIT(x) (1ULL << (x))
 #define bit(x) BIT(x)
+#define bit_shl(val,shift) ((U64)(val) << (shift))
+#define bit_shr(val,shift) ((U64)(val) >> (shift))
 #define KB(n) (((U64)(n)) << 10)
 #define MB(n) (((U64)(n)) << 20)
 #define GB(n) (((U64)(n)) << 30)
 #define TB(n) (((U64)(n)) << 40)
 
-#define mask(n) (((uint64_t)1 << (n)) - 1)
+#define mask(n) (((U64)1 << (n)) - 1)
+#define mask_range(high, low) (mask((high) - (low) + 1) << (low))
 
 #define bit_unset(val, index) ((val) &= ~bit(index))
 #define bit_set(val, index) ((val) |= bit(index))

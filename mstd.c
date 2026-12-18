@@ -1,2 +1,2 @@
 #include "base/base.c"
-#include "gfx/gfx.c"
+#include "window_manager/window_manager.c"

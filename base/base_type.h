@@ -198,7 +198,6 @@ internal force_inline I8 u64_lsp(U64 x);
 #endif
 
 internal force_inline void atomic_barrier(void);
-internal force_inline void atomic_barrier_full(void);
 
 internal force_inline U32 u32_atomic_load(const volatile U32* src, U32 is_relaxed);
 internal force_inline void u32_atomic_store(volatile U32* dst, U32 val, U32 is_relaxed);

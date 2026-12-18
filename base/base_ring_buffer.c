@@ -1,7 +1,7 @@
 internal RingBuffer* ring_buffer_create(Arena* arena, U64 size) {
     RingBuffer* rb;
 
-    rb = arena_push_type(arena, RingBuffer);
+    rb = arena_push_struct(arena, RingBuffer);
     rb->base = arena_push_array(arena, U8, size);
     rb->size = size;
 
@@ -47,7 +47,7 @@ internal U32 ring_buffer_try_write(RingBuffer* ring_buffer, void* data, U64 size
 internal TS_RingBuffer* ts_ring_buffer_create(Arena* arena, U64 size) {
     TS_RingBuffer* rb;
 
-    rb = arena_push_type(arena, TS_RingBuffer);
+    rb = arena_push_struct(arena, TS_RingBuffer);
 
     rb->ring_buffer = ring_buffer_create(arena, size);
     rb->mutex       = mutex_create();

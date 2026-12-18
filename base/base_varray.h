@@ -12,7 +12,7 @@ struct VArray {
     U64 committed;
 };
 
-internal VArray* varray_create_(U64 theoratical_capacity, U32 element_size, U32 element_alignment);
+internal VArray* varray_create_(U64 capacity_limit, U32 element_size, U32 element_alignment);
 
 internal void varray_destroy(VArray* array);
 
@@ -28,7 +28,7 @@ internal force_inline U64 varray_capacity(VArray* array);
 internal force_inline U64 varray_theoratical_capacity(VArray* array);
 internal force_inline U64 varray_header_size(VArray* array);
 
-#define varray_create(theoratical_capacity, T)  varray_create_((theoratical_capacity), sizeof(T), align_of(T))
+#define varray_create(capacity_limit, T)  varray_create_((capacity_limit), sizeof(T), align_of(T))
 #define varray_set_val(array, T, value, index)  varray_set((array), &(T){(value)}, (index))
 #define varray_push_val(array, T, value)        varray_push((array), &(T){(value)}, 1)
 

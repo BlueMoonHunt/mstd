@@ -1,4 +1,4 @@
-internal VArray* varray_create_(U64 theoratical_capacity, U32 element_size, U32 element_alignment) {
+internal VArray* varray_create_(U64 capacity_limit, U32 element_size, U32 element_alignment) {
     U64 reserve;
     U32 page_size;
     VArray* array;
@@ -7,7 +7,7 @@ internal VArray* varray_create_(U64 theoratical_capacity, U32 element_size, U32 
         element_alignment = 1;
 
     page_size   = mem_page_size();
-    reserve     = align_up_pow2(align_up_pow2(sizeof(VArray), element_alignment) + theoratical_capacity * element_size, page_size);
+    reserve     = align_up_pow2(align_up_pow2(sizeof(VArray), element_alignment) + capacity_limit * element_size, page_size);
     array       = mem_reserve(reserve, 0);
 
     mem_commit(array, page_size, 0);

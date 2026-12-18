@@ -17,11 +17,6 @@ enum {
     FILE_ACCESS_FLAG_RW             = FILE_ACCESS_FLAG_READ | FILE_ACCESS_FLAG_WRITE,
 };
 
-typedef struct FileInfo FileInfo;
-struct FileInfo {
-    U64 size;
-};
-
 #define FILE_MAX_RETRIES 5
 
 internal U32 file_delete(Str8 path);

@@ -8,14 +8,14 @@
 #endif
 
 #include "base/base.h"
-#include "gfx/gfx.h"
+#include "window_manager/window_manager.h"
 
 #if MSTD_USE_MAIN /* forces uses of only "int main(int argc, char* argv[])" startup */
 
-#if MSTD_NO_GFX
-#define mstd_gfx_init() ((void)0)
+#if MSTD_GFX
+#define mstd_window_manager_init() window_manager_init()
 #else
-#define mstd_gfx_init() gfx_init()
+#define mstd_window_manager_init() ((void)0)
 #endif
 
 int mstd_main(int argc, char* argv[]);
@@ -24,7 +24,7 @@ int mstd_main(int argc, char* argv[]);
     main(int argc, char* argv[]) {      \
         int result;                     \
         base_init();                    \
-        mstd_gfx_init();                \
+        mstd_window_manager_init();     \
         result = mstd_main(argc, argv); \
         return result;                  \
     }                                   \
