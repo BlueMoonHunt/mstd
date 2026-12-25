@@ -6,7 +6,7 @@ internal void spinlock_acquire(volatile U32* lock) {
     U32 expected;
     for (;;) {
         expected = 0;
-        if (u32_atomic_cas_weak(lock, &expected, 1)) {
+        if (u32_atomic_compare_and_swap_weak(lock, &expected, 1)) {
             break;
         }
         cpu_relax();

@@ -40,7 +40,6 @@ internal force_inline I8 u64_lsp(U64 x) {
 
 #endif
 
-
 internal force_inline void atomic_barrier(void) {
 #if COMPILER_GCC || COMPILER_CLANG
     __asm__ __volatile__("" ::: "memory");
@@ -49,7 +48,7 @@ internal force_inline void atomic_barrier(void) {
 #endif
 }
 
-internal force_inline U32 u32_atomic_load(const volatile U32* src, U32 is_relaxed) {
+internal U32 u32_atomic_load(const volatile U32* src, U32 is_relaxed) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_load_n(src, is_relaxed ? __ATOMIC_RELAXED : __ATOMIC_ACQUIRE);
 #elif COMPILER_MSVC
@@ -80,7 +79,7 @@ internal force_inline U32 u32_atomic_add_fetch(volatile U32* dst, U32 value) {
 #endif
 }
 
-internal force_inline U32 u32_atomic_cas(volatile U32* dst, U32* expected, U32 desired) {
+internal force_inline U32 u32_atomic_compare_and_swap(volatile U32* dst, U32* expected, U32 desired) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_compare_exchange_n(dst, expected, desired, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
@@ -94,11 +93,11 @@ internal force_inline U32 u32_atomic_cas(volatile U32* dst, U32* expected, U32 d
 #endif
 }
 
-internal force_inline U32 u32_atomic_cas_weak(volatile U32* dst, U32* expected, U32 desired) {
+internal force_inline U32 u32_atomic_compare_and_swap_weak(volatile U32* dst, U32* expected, U32 desired) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_compare_exchange_n(dst, expected, desired, 1, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
-    return u32_atomic_cas(dst, expected, desired);
+    return u32_atomic_compare_and_swap(dst, expected, desired);
 #endif
 }
 
@@ -110,7 +109,7 @@ internal force_inline U32 u32_atomic_fetch_add(volatile U32* dst, U32 value) {
 #endif
 }
 
-internal force_inline U32 u32_atomic_sub_fetch(volatile U32* dst, U32 value) {
+internal force_inline U32 u32_atomic_subtract_fetch(volatile U32* dst, U32 value) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_sub_fetch(dst, value, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
@@ -118,7 +117,7 @@ internal force_inline U32 u32_atomic_sub_fetch(volatile U32* dst, U32 value) {
 #endif
 }
 
-internal force_inline U32 u32_atomic_fetch_sub(volatile U32* dst, U32 value) {
+internal force_inline U32 u32_atomic_fetch_subtract(volatile U32* dst, U32 value) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_fetch_sub(dst, value, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
@@ -196,7 +195,7 @@ internal force_inline U64 u64_atomic_add_fetch(volatile U64* dst, U64 value) {
 #endif
 }
 
-internal force_inline U32 u64_atomic_cas(volatile U64* dst, U64* expected, U64 desired) {
+internal force_inline U32 u64_atomic_compare_and_swap(volatile U64* dst, U64* expected, U64 desired) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_compare_exchange_n(dst, expected, desired, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
@@ -210,11 +209,11 @@ internal force_inline U32 u64_atomic_cas(volatile U64* dst, U64* expected, U64 d
 #endif
 }
 
-internal force_inline U32 u64_atomic_cas_weak(volatile U64* dst, U64* expected, U64 desired) {
+internal force_inline U32 u64_atomic_compare_and_swap_weak(volatile U64* dst, U64* expected, U64 desired) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_compare_exchange_n(dst, expected, desired, 1, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
-    return u64_atomic_cas(dst, expected, desired);
+    return u64_atomic_compare_and_swap(dst, expected, desired);
 #endif
 }
 
@@ -236,7 +235,7 @@ internal force_inline U64 u64_atomic_fetch_add(volatile U64* dst, U64 value) {
 #endif
 }
 
-internal force_inline U64 u64_atomic_sub_fetch(volatile U64* dst, U64 value) {
+internal force_inline U64 u64_atomic_subtract_fetch(volatile U64* dst, U64 value) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_sub_fetch(dst, value, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
@@ -254,7 +253,7 @@ internal force_inline U64 u64_atomic_sub_fetch(volatile U64* dst, U64 value) {
 #endif
 }
 
-internal force_inline U64 u64_atomic_fetch_sub(volatile U64* dst, U64 value) {
+internal force_inline U64 u64_atomic_fetch_subtract(volatile U64* dst, U64 value) {
 #if COMPILER_GCC || COMPILER_CLANG
     return __atomic_fetch_sub(dst, value, __ATOMIC_SEQ_CST);
 #elif COMPILER_MSVC
@@ -361,7 +360,7 @@ internal force_inline void* ptr_atomic_exchange(void* volatile* dst, void* desir
 #endif
 }
 
-internal force_inline void* ptr_atomic_cas(void* volatile* dst, void* expected, void* desired) {
+internal force_inline void* ptr_atomic_compare_and_swap(void* volatile* dst, void* expected, void* desired) {
 #if COMPILER_GCC || COMPILER_CLANG
     void* old_val = expected;
     __atomic_compare_exchange_n(dst, &old_val, desired, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
@@ -371,7 +370,7 @@ internal force_inline void* ptr_atomic_cas(void* volatile* dst, void* expected, 
 #endif
 }
 
-internal force_inline void* ptr_atomic_cas_weak(void* volatile* dst, void* expected, void* desired) {
+internal force_inline void* ptr_atomic_compare_and_swap_weak(void* volatile* dst, void* expected, void* desired) {
 #if COMPILER_GCC || COMPILER_CLANG
     void* old_val = expected;
     __atomic_compare_exchange_n(dst, &old_val, desired, 1, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
